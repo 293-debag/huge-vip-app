@@ -2,18 +2,11 @@
 pluginManagement {
     def flutterSdkPath = {
         def properties = new Properties()
-        def localPropertiesFile = file("local.properties")
-
-        assert localPropertiesFile.exists(), "android/local.properties not found"
-
-        localPropertiesFile.withInputStream {
+        file("local.properties").withInputStream {
             properties.load(it)
         }
-
         def flutterSdkPath = properties.getProperty("flutter.sdk")
-
-        assert flutterSdkPath != null, "flutter.sdk not set in local.properties"
-
+        assert flutterSdkPath != null : "flutter.sdk not set in local.properties"
         return flutterSdkPath
     }()
 
