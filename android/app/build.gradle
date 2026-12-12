@@ -42,3 +42,33 @@ android {
 flutter {
     source = "../.."
 }
+tasks.named("assembleRelease").configure {
+    doLast {
+        def apkDir = file("$buildDir/outputs/apk/release")
+        def targetDir = rootProject.file(
+            "../build/app/outputs/flutter-apk"
+        )
+
+        def apks = fileTree(apkDir).matching {
+            include "*.apk"
+        }.files
+
+        if (apks.isEmpty()) {
+            throw new GradleException(
+                "No APK found in ${apkDir}"
+            )
+        }
+
+        targetDir.mkdirs()
+
+        apks.each { apk ->
+            copy {
+                from apk
+                into targetDir
+                rename { "app-release.apk" }
+            }
+        }
+
+        println "APK COPY SUCCESS: ${targetDir}"
+    }
+}
