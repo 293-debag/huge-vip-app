@@ -7,30 +7,3 @@ allprojects {
         mavenCentral()
     }
 }
-// 将 Gradle 生成的 APK 同步到 Flutter 默认输出目录
-tasks.configureEach { task ->
-    if (task.name == "assembleRelease") {
-        task.doLast {
-            def apkSource = layout.buildDirectory
-                .file("outputs/apk/release/app-release.apk")
-                .get().asFile
-
-            def apkTarget = rootProject.file(
-                "../build/app/outputs/flutter-apk"
-            )
-
-            if (apkSource.exists()) {
-                apkTarget.mkdirs()
-                copy {
-                    from apkSource
-                    into apkTarget
-                }
-                println "APK copied successfully: ${apkTarget}/app-release.apk"
-            } else {
-                throw new GradleException(
-                    "APK source not found: ${apkSource}"
-                )
-            }
-        }
-    }
-}
